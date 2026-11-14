@@ -11,29 +11,33 @@
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
-# define GET_NEXT_LINE_H
+#define GET_NEXT_LINE_H
 
-# include <unistd.h>
-# include <stddef.h>
-# include <stdlib.h>
-# define BUFFER_SIZE 42
+#include <unistd.h>
+#include <stddef.h>
+#include <stdlib.h>
+// # define BUFFER_SIZE 42
 
-char	*get_next_line(int fd);
+char *get_next_line(int fd);
 
-void	*ft_memmove(void *dest, const void *src, size_t n);
+void *ft_memmove(void *dest, const void *src, size_t n);
 
-void	*ft_memchr(const void *s, int c, size_t n);
+void *ft_memchr(const void *s, int c, size_t n);
 
-void	*ft_memcpy(void *dest, const void *src, size_t n);
+void *ft_memcpy(void *dest, const void *src, size_t n);
 
-size_t	line_length(char *accumulate);
+int read_store(int fd, char **accumulate, size_t *len_accumulate);
 
-char	*copy_line(char **accumulate, size_t *len_accumulate);
+int append_buf(char **accumulate, size_t *len_accumulate, ssize_t buf_len, char *buf);
 
-char	*last_line(char **accumulate, size_t *len_accumulate);
+char *copy_line(char *accumulate, size_t line_len);
 
-int		read_store(char **accumulate, size_t *len_accumulate, ssize_t len_buf, char *buf);
+int read_fail(char **accumulate, size_t *len_accumulate);
 
-char	*read_fail(char **accumulate, size_t *len_accumulate);
+char *extract_line(char **accumulate, size_t *len_accumulate);
+
+size_t line_length(char *accumulate);
+
+void update_store(char **accumulate, size_t *len_accumulate, size_t len_line);
 
 #endif

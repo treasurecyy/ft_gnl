@@ -12,10 +12,10 @@
 
 #include "get_next_line.h"
 
-void	*ft_memchr(const void *s, int c, size_t n)
+void *ft_memchr(const void *s, int c, size_t n)
 {
-	size_t				i;
-	const unsigned char	*ptr;
+	size_t i;
+	const unsigned char *ptr;
 
 	ptr = (const unsigned char *)s;
 	i = 0;
@@ -28,11 +28,11 @@ void	*ft_memchr(const void *s, int c, size_t n)
 	return (NULL);
 }
 
-void	*ft_memcpy(void *dest, const void *src, size_t n)
+void *ft_memcpy(void *dest, const void *src, size_t n)
 {
-	size_t				i;
-	unsigned char		*ptr_dest;
-	const unsigned char	*ptr_src;
+	size_t i;
+	unsigned char *ptr_dest;
+	const unsigned char *ptr_src;
 
 	i = 0;
 	ptr_dest = (unsigned char *)dest;
@@ -45,21 +45,11 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 	return (dest);
 }
 
-size_t	line_length(char *accumulate)
+void *ft_memmove(void *dest, const void *src, size_t n)
 {
-	size_t	i;
-
-	i = 0;
-	while (accumulate[i] != '\0' && accumulate[i] != '\n')
-		i++;
-	return (i);
-}
-
-void	*ft_memmove(void *dest, const void *src, size_t n)
-{
-	size_t				j;
-	unsigned char		*ptr_dest;
-	const unsigned char	*ptr_src;
+	size_t j;
+	unsigned char *ptr_dest;
+	const unsigned char *ptr_src;
 
 	j = n;
 	ptr_src = (const unsigned char *)src;
