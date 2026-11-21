@@ -66,3 +66,15 @@ void *ft_memmove(void *dest, const void *src, size_t n)
 		ft_memcpy(ptr_dest, ptr_src, n);
 	return (dest);
 }
+
+size_t line_length(char *accumulate)
+{
+	size_t i;
+
+	i = 0;
+	while (accumulate[i] != '\0' && accumulate[i] != '\n')
+		i++;
+	if (accumulate[i] == '\n')
+		i++;
+	return (i);
+}

@@ -16,7 +16,10 @@
 #include <unistd.h>
 #include <stddef.h>
 #include <stdlib.h>
-// # define BUFFER_SIZE 42
+
+#ifndef BUFFER_SIZE
+#define BUFFER_SIZE 42
+#endif
 
 char *get_next_line(int fd);
 
@@ -32,7 +35,7 @@ int append_buf(char **accumulate, size_t *len_accumulate, ssize_t buf_len, char 
 
 char *copy_line(char *accumulate, size_t line_len);
 
-int read_fail(char **accumulate, size_t *len_accumulate);
+int read_fail(char *buf, char **accumulate, size_t *len_accumulate);
 
 char *extract_line(char **accumulate, size_t *len_accumulate);
 

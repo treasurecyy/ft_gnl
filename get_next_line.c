@@ -15,19 +15,28 @@ char *get_next_line(int fd)
 
 int read_store(int fd, char **accumulate, size_t *len_accumulate)
 {
-	char buf[BUFFER_SIZE];
+	char *buf;
 	ssize_t buf_len;
 
+	buf = malloc(BUFFER_SIZE);
+	if (!buf)
+		return (-1);
 	while (*accumulate == NULL || !ft_memchr(*accumulate, '\n', *len_accumulate))
 	{
 		buf_len = read(fd, buf, BUFFER_SIZE);
 		if (buf_len < 0)
-			return (read_fail(accumulate, len_accumulate));
+			return (read_fail(buf, accumulate, len_accumulate));
 		else if (buf_len == 0)
+		{
+			free(buf);
 			return (0);
+		}
 		else if (append_buf(accumulate, len_accumulate, buf_len, buf) < 0)
+		{
 			return (-1);
+		}
 	}
+	free(buf);
 	return (1);
 }
 
@@ -37,7 +46,7 @@ int append_buf(char **accumulate, size_t *len_accumulate, ssize_t buf_len, char 
 
 	accumulate_new = malloc(sizeof(char) * (*len_accumulate + buf_len + 1));
 	if (!accumulate_new)
-		return (read_fail(accumulate, len_accumulate));
+		return (read_fail(buf, accumulate, len_accumulate));
 	if (*accumulate != NULL)
 		ft_memcpy(accumulate_new, *accumulate, *len_accumulate);
 	ft_memcpy(accumulate_new + *len_accumulate, buf, buf_len);
@@ -60,8 +69,9 @@ char *copy_line(char *accumulate, size_t line_len)
 	return (line);
 }
 
-int read_fail(char **accumulate, size_t *len_accumulate)
+int read_fail(char *buf, char **accumulate, size_t *len_accumulate)
 {
+	free(buf);
 	free(*accumulate);
 	*accumulate = NULL;
 	*len_accumulate = 0;
@@ -93,18 +103,6 @@ char *extract_line(char **accumulate, size_t *len_accumulate)
 		*len_accumulate = 0;
 	}
 	return (line);
-}
-
-size_t line_length(char *accumulate)
-{
-	size_t i;
-
-	i = 0;
-	while (accumulate[i] != '\0' && accumulate[i] != '\n')
-		i++;
-	if (accumulate[i] == '\n')
-		i++;
-	return (i);
 }
 
 void update_store(char **accumulate, size_t *len_accumulate, size_t len_line)
