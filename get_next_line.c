@@ -30,7 +30,7 @@ int	read_store(int fd, char **accumulate, size_t *len_accumulate)
 	char	*buf;
 	ssize_t	buf_len;
 
-	buf = malloc(BUFFER_SIZE);
+	buf = malloc(BUFFER_SIZE > 0 ? BUFFER_SIZE : 1);
 	if (!buf)
 		return (-1);
 	while (*accumulate == NULL || !ft_memchr(*accumulate,
@@ -109,3 +109,43 @@ int	read_fail(char **accumulate, size_t *len_accumulate)
 	*len_accumulate = 0;
 	return (-1);
 }
+
+#include <fcntl.h>  // open()
+#include <unistd.h> // read(), close()
+#include <stdio.h>
+#include "get_next_line.h"
+
+int main(void)
+{
+    int fd;
+    char *line;
+
+    fd = open("test.txt", O_RDONLY);
+    if (fd == -1)
+    {
+        printf("filed\n");
+        return (1);
+    }
+
+    while ((line = get_next_line(fd)) != NULL)
+    {
+        printf("%s", line);
+        free(line);
+    }
+
+    close(fd);
+    return (0);
+}
+/*#include <stdio.h>
+int main(void)
+{
+    char *line;
+
+    while ((line = get_next_line(0)) != NULL)
+    {
+        printf("%s", line);
+        free(line);
+    }
+
+    return (0);
+}*/
